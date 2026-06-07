@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elemental Color Battle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <!-- Main Menu Screen -->
+    <section id="menuScreen" class="screen">
+      <h1>Elemental Color Battle</h1>
+      <p>
+        Generate a color palette, choose a color attack, and use color matchups
+        to defeat the enemy in front of you.
+      </p>
+      <p class="note">Estimated play time: about 2-3 minutes per battle.</p>
+
+      <div class="button-row">
+        <button id="startGameBtn" type="button">Start Game</button>
+        <button id="howToPlayBtn" type="button">How To Play</button>
+      </div>
+    </section>
+
+    <!-- How To Play Screen -->
+    <section id="howToPlayScreen" class="screen hidden">
+      <h1>How To Play</h1>
+      <ol>
+        <li>Start a battle from the main menu.</li>
+        <li>Click <strong>Generate Palette</strong> to receive five color abilities.</li>
+        <li>Click a color button or press number keys <strong>1-5</strong> to attack.</li>
+        <li>Strong attacks deal 40 damage.</li>
+        <li>Neutral attacks deal 20 damage.</li>
+        <li>Weak attacks, including same-color attacks, deal 10 damage.</li>
+        <li>The enemy counterattacks for 15 damage if it survives your attack.</li>
+        <li>The battle ends when the player or enemy reaches 0 HP.</li>
+      </ol>
+      <p class="note">A battle takes about 2-3 minutes and does not require special experience.</p>
+      <button id="helpBackBtn" type="button">Back to Menu</button>
+    </section>
+
+    <!-- Battle Screen -->
+    <section id="battleScreen" class="screen hidden">
+      <div class="top-bar">
+        <div>
+          <h1>Battle Screen</h1>
+          <p>Choose color abilities and try to defeat the enemy color.</p>
+        </div>
+        <button id="battleBackBtn" type="button">Back to Menu</button>
+      </div>
+
+      <div class="hp-row">
+        <div class="status-box">
+          <h2>Player HP</h2>
+          <p id="playerHp">100</p>
+        </div>
+        <div class="status-box enemy-status">
+          <h2>Enemy HP</h2>
+          <p id="enemyHp">100</p>
+        </div>
+      </div>
+
+      <div class="enemy-area">
+        <h2>Enemy Color</h2>
+        <div id="enemyColorBox" class="enemy-color-box" aria-label="Enemy color display"></div>
+        <p id="enemyColorName">Red</p>
+      </div>
+
+      <div class="button-row">
+        <button id="generatePaletteBtn" type="button">Generate Palette</button>
+        <button id="resetBattleBtn" type="button">Reset Battle</button>
+      </div>
+
+      <div class="guidance-box">
+        <p id="nextStepText">Next step: generate a palette to receive five color abilities.</p>
+      </div>
+
+      <div class="palette-area">
+        <h2>Your Palette</h2>
+        <div id="paletteButtons" class="palette-buttons" aria-label="Generated player colors"></div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <p><strong>Selected color:</strong> <span id="selectedColorText">None</span></p>
+        <p><strong>Damage dealt:</strong> <span id="damageText">0</span></p>
+        <p><strong>Result:</strong> <span id="resultText">Start by generating a palette.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
